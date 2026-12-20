@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>For Tehreem 🌹</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
@@ -125,10 +126,44 @@
   .music.playing .bars i{animation:eq .9s ease-in-out infinite}
   .music.playing .bars i:nth-child(2){animation-delay:.2s}.music.playing .bars i:nth-child(3){animation-delay:.4s}
   @keyframes eq{50%{height:100%}}
-  /* invisible YouTube player sits on top of the envelope, so the tap lands inside it (phones require that for sound) */
-  .yt-wrap{position:absolute;inset:0;z-index:5;opacity:.01;border-radius:10px;overflow:hidden}
-  .yt-wrap iframe{width:100%;height:100%;border:0}
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 0 40px}
+
+  /* ---------- Part 2 ---------- */
+  .part2{display:none}
+  .part2.show{display:block;animation:p2in 1.2s ease}
+  @keyframes p2in{from{opacity:0}}
+  .p2-head{text-align:center;padding:40px 0 0}
+  .p2-head small{letter-spacing:.25em;text-transform:uppercase;color:var(--muted);font-size:.75rem}
+  .p2-head h2{font-size:2.8rem;margin-top:6px}
+  .p2-date{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .p2-pics{display:grid;gap:14px;margin-top:16px}
+  .p2-pics.two{grid-template-columns:1fr 1fr}
+  .snap{background:#f7efe6;padding:8px 8px 10px;margin:0;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+  .snap img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#2a171c}
+  .snap figcaption{font-family:var(--script);color:#3a2a2a;text-align:center;font-size:1.15rem;line-height:1.25;margin-top:6px}
+  .p2-pics.two .snap:nth-child(1){transform:rotate(-1.5deg)}
+  .p2-pics.two .snap:nth-child(2){transform:rotate(1.5deg)}
+  .p2-pics.one .snap{max-width:360px;margin:0 auto;transform:rotate(-1deg)}
+  .p2-pics.gallery{grid-template-columns:1fr 1fr}
+  .p2-pics.gallery .snap:first-child{grid-column:1 / -1;max-width:380px;justify-self:center;transform:rotate(-1deg)}
+  .p2-pics.gallery .snap:nth-child(2){transform:rotate(1.5deg)}
+  .p2-pics.gallery .snap:nth-child(3){transform:rotate(-1.5deg)}
+  .snap.video{max-width:330px;margin:0 auto;transform:rotate(1deg)}
+  .snap video{display:block;width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
+  .cd-box{background:var(--paper);border-radius:14px;padding:26px 20px;box-shadow:0 10px 30px rgba(0,0,0,.4);border-top:6px solid var(--rose);text-align:center}
+  .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 8px}
+  .cd-grid b{display:block;font-family:var(--serif);font-size:2.2rem;color:var(--rose);line-height:1.1;font-variant-numeric:tabular-nums}
+  .cd-grid span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cd-done{display:none;font-family:var(--script);font-size:2.2rem;color:var(--rose);margin:16px 0 6px;line-height:1.2}
+  .cd-box.done .cd-grid{display:none}
+  .cd-box.done .cd-done{display:block}
+  .cd-luck{color:var(--muted);font-size:.95rem;margin:6px 0 0}
+  .p2-end{text-align:center;padding-bottom:110px}
+  .p2-love{margin:34px auto 0;max-width:520px;background:linear-gradient(135deg,#2a171c,var(--blush));border-radius:20px;padding:26px 22px;box-shadow:0 8px 26px rgba(0,0,0,.35);border:1px solid rgba(226,80,90,.25)}
+  .p2-love .big{font-family:var(--script);font-size:2.3rem;color:var(--rose);line-height:1.2;margin:0 0 12px}
+  .p2-love p{margin:0}
+  .p2-end .sig{font-family:var(--script);font-size:1.9rem;color:var(--rose);margin:18px 0 0}
+  .p2-end .sig-note{text-align:center;margin:4px 0 0 !important}
 </style>
 </head>
 <body>
@@ -138,11 +173,11 @@
   <p class="cover-name">Tehreem</p>
   <div class="envelope" id="openBtn" role="button" aria-label="Open">
     <div class="body"></div><div class="flap"></div><div class="seal">🐾</div>
-    <div class="yt-wrap"><div id="yt"></div></div>
   </div>
   <p class="cover-hint">I made something small for you... tap to open 💌</p>
 </div>
 
+<audio id="song" src="audio/alfaaz.m4a" loop preload="auto"></audio>
 <button class="music" id="music" hidden aria-label="Music">
   <span class="disc">♪</span><span id="musicLabel">Alfaaz</span><span class="bars"><i></i><i></i><i></i></span>
 </button>
@@ -309,6 +344,156 @@
     </div>
   </section>
 
+
+  <!-- ================= Part 2: after "Yes, let's" ================= -->
+  <div class="part2" id="part2">
+    <div class="wrap p2-head">
+      <small>part 2</small>
+      <h2>After "Yes, let's"</h2>
+      <p class="sub">the pages we've written together so far 🌹</p>
+    </div>
+
+    <section style="padding-top:20px">
+      <div class="wrap">
+        <div class="timeline">
+          <div class="step reveal" data-icon="☕">
+            <span class="p2-date">Chapter 1</span>
+            <h3>Our first meetup: Cafe Hawaii</h3>
+            <p>After all those messages, we finally met at Cafe Hawaii. And we weren't alone: Bimama came along too 😄. You, all in green, sitting right across from me. I had planned so many things to say, and the moment I saw you, I forgot half of them. I was trying very hard to look calm. I don't think it worked. But somewhere between the nervous smiles and the small talk, I knew one thing: the girl from my phone screen was even better in real life.</p>
+            <div class="p2-pics one">
+              <figure class="snap"><img src="images/part2/01-getting-ready.jpg" alt="Tehreem in green, mirror selfie" loading="lazy"><figcaption>you, in green 💚</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="step reveal" data-icon="🌊">
+            <span class="p2-date">Chapter 2</span>
+            <h3>Our actual first meetup, just the two of us</h3>
+            <p>After all the chaos, finally, just you and me. We stood by the water under a soft grey sky, not saying much, and somehow we didn't need to. For the first time, the whole world felt quiet around us. And then, very quietly, your hand found mine. No big words, no filmy moment, just your hand in mine and my heart beating way too fast. That's the moment I keep replaying. 🤍</p>
+            <div class="p2-pics two">
+              <figure class="snap"><img src="images/part2/02-just-us-by-the-water.jpg" alt="Tehreem and Immad by the water" loading="lazy"><figcaption>just us 🌊</figcaption></figure>
+              <figure class="snap"><img src="images/part2/02-just-us-hands.jpg" alt="Holding hands in the car" loading="lazy"><figcaption>this hand 🤍</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="step reveal" data-icon="🎂">
+            <span class="p2-date">Chapter 3 · my birthday</span>
+            <h3>Back at Cafe Hawaii, on my birthday</h3>
+            <p>Our third meetup took us back to Cafe Hawaii, this time on my birthday. Same place, but it felt completely different, because now it felt like ours. You in green, me in black, both of us standing a little too straight in front of that glowing sign. I've had many birthdays, but this was the first one where the best part of the day was standing right next to me. Honestly, I couldn't have asked Allah for a better birthday gift.</p>
+            <div class="p2-pics one">
+              <figure class="snap"><img src="images/part2/01-cafe-hawaii.jpg" alt="Tehreem and Immad at Cafe Hawaii" loading="lazy"><figcaption>Cafe Hawaii, again 💚</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="step reveal" data-icon="🤝">
+            <span class="p2-date">Chapter 4</span>
+            <h3>Our families met</h3>
+            <p>Then came the most important step: our families met. Two families, one table, and a lot of duas. What started on Muzz with a clear intention had now reached the people who matter most to us. I remember thinking how big that moment was. It wasn't just about you and me anymore; it was about two families slowly coming together. Alhamdulillah, for every smile around that table.</p>
+            <div class="p2-pics one">
+              <figure class="snap"><img src="images/part2/03-families-dinner.jpg" alt="A dinner table set for the families" loading="lazy"><figcaption>a table full of duas 🍽️</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="step reveal" data-icon="🏡">
+            <span class="p2-date">Chapter 5</span>
+            <h3>Your family at our house</h3>
+            <p>And then your family came to our house. Nothing fancy, just home: conversations, smiles, and little feet running around the room. Seeing your family in my home felt so natural, as if they had always belonged there. Every corner of the house felt a little warmer that day. It felt like the start of something that belongs to both of us.</p>
+            <div class="p2-pics one">
+              <figure class="snap"><img src="images/part2/04-your-family-at-our-house.jpg" alt="Tehreem's family visiting Immad's home" loading="lazy"><figcaption>home feels fuller now 🏡</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="step reveal" data-icon="🛍️">
+            <span class="p2-date">Chapter 6</span>
+            <h3>Baat pakki shopping day</h3>
+            <p>Before the big day, we went shopping. A late-night selfie in the car, a food-court break, and your peace signs ✌️. You choosing, me holding, both of us pretending we weren't tired. Just so you know, I'd happily carry the shopping bags every single day if it means more days like this one. Shopping with you isn't a chore; it's a date with extra bags.</p>
+            <div class="p2-pics two">
+              <figure class="snap"><img src="images/part2/05-shopping-car.jpg" alt="Selfie in the car at night" loading="lazy"><figcaption>late night, good company 🌙</figcaption></figure>
+              <figure class="snap"><img src="images/part2/05-shopping-mall.jpg" alt="Tehreem making peace signs at the food court" loading="lazy"><figcaption>peace ✌️ (and fries)</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="step reveal" data-icon="🎥">
+            <span class="p2-date">6 November 2026</span>
+            <h3>Our last meetup as girlfriend and boyfriend</h3>
+            <p>One day before baat pakki. The last time we met as just "girlfriend and boyfriend". The next day, our families would make it official and a whole new chapter would begin. But that evening, it was still just us, being us. I'm so glad we saved this little memory. Press play, this one deserves sound. 🔊</p>
+            <div class="p2-pics one">
+              <figure class="snap video">
+                <video id="p2video" src="images/part2/06-last-meetup.mp4" poster="images/part2/06-last-meetup-poster.jpg" controls playsinline preload="none"></video>
+                <figcaption>the day before 💫</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="step reveal" data-icon="💍">
+            <span class="p2-date">7 November 2026</span>
+            <h3>Baat pakki</h3>
+            <p>Garlands, family all around us, you in pink and me in white. Alhamdulillah, it's official now. Our families sat together, duas were made, and just like that, the girl I found on Muzz became my fiancée. I still smile every time I say that word. Fiancée. 💍 Of all the days in my life so far, this one sits right at the top. And Tehreem, on this day and every day after it: I love you so much. Immad loves you so much. 🤍</p>
+            <div class="p2-pics gallery">
+              <figure class="snap"><img src="images/part2/07-baat-pakki.jpg" alt="Tehreem and Immad on the sofa with garlands" loading="lazy"><figcaption>you, me &amp; the garlands 🌸</figcaption></figure>
+              <figure class="snap"><img src="images/part2/07-baat-pakki-family.jpg" alt="Family together on baat pakki day" loading="lazy"><figcaption>everyone together 🤍</figcaption></figure>
+              <figure class="snap"><img src="images/part2/07-baat-pakki-sisters.jpg" alt="Tehreem and Immad with Immad's sisters" loading="lazy"><figcaption>with my sisters 💕</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="step reveal" data-icon="📚">
+            <span class="p2-date">Chapter 9</span>
+            <h3>Little meetups in between</h3>
+            <p>Your exams were going on, so we met whenever we could. A little time here, a little time there, sometimes just a few minutes squeezed in between your studies. Short meetups, but every single one counted, and I'd take a few minutes with you over a whole day with anyone else. And I'm very proud of how hard you've been working, future doctor. 🩺</p>
+          </div>
+
+          <div class="step reveal" data-icon="🍫">
+            <span class="p2-date">Chapter 10</span>
+            <h3>One month of baat pakki</h3>
+            <p>Our latest meetup was on our first month anniversary of baat pakki. A mirror selfie, a chocolate slice with "Happy 01 Month" written on the plate, and the two of us. One month already, and somehow it feels like both a moment and forever. Every week with you has been better than the one before. One month down, a whole lifetime to go, In shaa Allah.</p>
+            <div class="p2-pics two">
+              <figure class="snap"><img src="images/part2/09-one-month-mirror.jpg" alt="Mirror selfie at the cafe" loading="lazy"><figcaption>one month of us 💕</figcaption></figure>
+              <figure class="snap"><img src="images/part2/09-one-month-cake.jpg" alt="Chocolate slice with Happy 01 Month" loading="lazy"><figcaption>happy 01 month 🎂</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="step reveal" data-icon="📱">
+            <span class="p2-date">21 December 2026</span>
+            <h3>This is us today</h3>
+            <p>Your exams are still going on, so for now it's video calls. A small screen, a lot of smiles. I know exam days are long and tiring, and if a silly video call can make them even a little lighter, I'll call every single night. Even through a phone, you're my favourite view. 🤍 And very soon, there won't be a screen between us.</p>
+            <div class="p2-pics one">
+              <figure class="snap"><img src="images/part2/10-us-today.jpg" alt="Video call screenshot" loading="lazy"><figcaption>us, today 📱</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:10px">
+      <div class="wrap">
+        <h2 class="reveal">Countdown</h2>
+        <p class="sub reveal">your exams end on 23 December, and then we meet again</p>
+        <div class="cd-box reveal" id="cdBox">
+          <div class="cd-grid">
+            <div><b id="cdD">0</b><span>days</span></div>
+            <div><b id="cdH">00</b><span>hours</span></div>
+            <div><b id="cdM">00</b><span>mins</span></div>
+            <div><b id="cdS">00</b><span>secs</span></div>
+          </div>
+          <div class="cd-done">Exams khatam! Ab milte hain ❤️</div>
+          <p class="cd-luck" id="cdLuck">Best of luck for the last papers, Dr. Tehreem 🩺</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="p2-end">
+      <div class="wrap">
+        <p class="rose-divider">🌹 🌹 🌹</p>
+        <p class="reveal" style="margin-top:26px">And the story continues... From two strangers on Muzz to a promise in front of our families, Allah has written every page so beautifully. There are still so many pages left: more meetups, more duas, more little moments, and one day, the biggest page of all. I can't wait to write every one of them with you. The best pages are still ahead of us, In shaa Allah. 🌹</p>
+        <div class="p2-love reveal">
+          <p class="big">I love you so much, Tehreem 🤍</p>
+          <p>More than I can write here, more than this page can hold. It started slowly on Muzz, grew at Cafe Hawaii, held on tight by the water, and now I love you more with every meetup, every video call, every single day. If love could be measured, I'd need a page a thousand times longer than this one. Immad loves you so much, today, tomorrow and forever, In shaa Allah.</p>
+        </div>
+        <p class="sig reveal">~ Immad</p>
+        <p class="sig-note reveal">your fiancé,<br>your future husband 🤍,<br>still your personal driver 🚗</p>
+      </div>
+    </section>
+  </div>
+
   <footer>made for you, with a lot of love 🤍</footer>
 </main>
 
@@ -323,14 +508,8 @@
     burst(['🌹','🤍','🐾','💕'], 18);
     setTimeout(() => document.getElementById('ecg').classList.add('go'), 500);
   }
-  // Tap before the player has loaded lands on the envelope itself
+  // Tapping the envelope opens it and starts the song
   document.getElementById('openBtn').addEventListener('click', () => { tapped = true; startSong(); openCover(); });
-  // Tap on the invisible player moves focus into its iframe
-  window.addEventListener('blur', () => {
-    if (opened) return;
-    tapped = true;
-    setTimeout(() => { if (!playing && ready) startSong(); openCover(); }, 700);
-  });
 
   // Scroll reveal
   const io = new IntersectionObserver(entries => {
@@ -382,45 +561,63 @@
   document.getElementById('yes').addEventListener('click', () => {
     answer.textContent = "Alhamdulillah 🤍 This story just got even more beautiful.";
     burst(['🌹','💕','🐾','🤍','✨'], 40);
+    // Part 2 opens below once she says yes
+    const p2 = document.getElementById('part2');
+    if (!p2.classList.contains('show')) {
+      setTimeout(() => {
+        p2.classList.add('show');
+        p2.scrollIntoView({ behavior: 'smooth' });
+      }, 1600);
+    }
   });
 
-  // Background song: "Alfaaz" (Hamza Malik, Zain Ali)
-  const SONG_ID = 'vDliUg9gGdA';
-  let player, ready = false, wantPlay = false, playing = false, userPaused = false;
+  // Countdown to the end of exams: 23 Dec 2026, 00:00 Pakistan time
+  const examsEnd = new Date('2026-12-23T00:00:00+05:00').getTime();
+  const cdBox = document.getElementById('cdBox');
+  let cdCelebrated = false;
+  function tickCountdown() {
+    const left = examsEnd - Date.now();
+    if (left <= 0) {
+      cdBox.classList.add('done');
+      document.getElementById('cdLuck').textContent = 'Ab koi exam nahi, sirf hum 🌹';
+      if (!cdCelebrated && document.getElementById('part2').classList.contains('show')) { cdCelebrated = true; burst(['❤️','🌹','🎉','🤍'], 30); }
+      return;
+    }
+    const s = Math.floor(left / 1000), pad = n => String(n).padStart(2, '0');
+    document.getElementById('cdD').textContent = Math.floor(s / 86400);
+    document.getElementById('cdH').textContent = pad(Math.floor(s % 86400 / 3600));
+    document.getElementById('cdM').textContent = pad(Math.floor(s % 3600 / 60));
+    document.getElementById('cdS').textContent = pad(s % 60);
+  }
+  tickCountdown(); setInterval(tickCountdown, 1000);
+
+  // Background song: "Alfaaz" (Hamza Malik, Zain Zohaib), played from our own file so no ads come first
+  const song = document.getElementById('song');
   const musicBtn = document.getElementById('music');
-  const tag = document.createElement('script');
-  tag.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(tag);
-  window.onYouTubeIframeAPIReady = () => {
-    player = new YT.Player('yt', {
-      videoId: SONG_ID,
-      playerVars: { autoplay: 1, loop: 1, playlist: SONG_ID, controls: 0, playsinline: 1, disablekb: 1, fs: 0, rel: 0 },
-      events: {
-        onReady: () => { ready = true; player.setVolume(70); if (wantPlay) startSong(); else player.playVideo(); },
-        onStateChange: e => {
-          playing = e.data === YT.PlayerState.PLAYING;
-          musicBtn.classList.toggle('playing', playing);
-          if (playing) musicBtn.hidden = false;
-          if (playing && tapped) openCover();
-          // If it had auto-started, the tap on the player would pause it, so resume
-          if (e.data === YT.PlayerState.PAUSED && tapped && !userPaused) player.playVideo();
-        }
-      }
-    });
-  };
+  let playing = false, userPaused = false;
+  song.volume = 0.7;
+  song.addEventListener('play', () => { playing = true; musicBtn.classList.add('playing'); musicBtn.hidden = false; });
+  song.addEventListener('pause', () => { playing = false; musicBtn.classList.remove('playing'); });
   function startSong() {
-    wantPlay = true;
-    if (!ready) return;
-    player.unMute(); player.playVideo();
-    musicBtn.hidden = false;
+    if (userPaused) return;
+    song.play().catch(() => {});
   }
   // Browsers block sound until the first touch, so any first tap anywhere starts it too
   ['pointerdown','touchstart','keydown'].forEach(ev => window.addEventListener(ev, () => { if (!playing) startSong(); }, { once: true }));
+
+  // The video has its own sound, so the song steps aside while it plays
+  const p2video = document.getElementById('p2video');
+  let songBeforeVideo = false;
+  p2video.addEventListener('play', () => {
+    if (playing) { songBeforeVideo = true; song.pause(); }
+  });
+  p2video.addEventListener('pause', () => {
+    if (songBeforeVideo) { songBeforeVideo = false; song.play().catch(() => {}); }
+  });
   musicBtn.addEventListener('click', e => {
     e.stopPropagation();
-    if (!ready) return;
-    userPaused = playing;
-    playing ? player.pauseVideo() : (player.unMute(), player.playVideo());
+    if (playing) { userPaused = true; song.pause(); }
+    else { userPaused = false; song.play().catch(() => {}); }
   });
 </script>
 </body>
